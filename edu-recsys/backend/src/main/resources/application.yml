@@ -1,0 +1,69 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: edu-recsys-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/edu_recsys?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: Asia/Shanghai
+    show-sql: false
+  sql:
+    init:
+      mode: never
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha
+
+rec:
+  top-k: 20
+  neighbor-size: 20
+  shrinkage-lambda: 30
+  min-interactions: 5
+  fusion:
+    alpha: 0.05
+    beta: 0.65
+    gamma: 0.30
+  constraint:
+    prerequisite-penalty: 0.9
+    grade-penalty: 0.9
+    grade-hard-filter-gap: 2
+  behavior-weight:
+    enroll: 1.0
+    play: 2.0
+    answer: 3.0
+    favorite: 2.5
+  hot:
+    tau-days: 30
+  major-affinity:
+    boost: 1.6
+    inject-ratio: 0.95
+  job:
+    cron: "0 0 2 * * ?"
+
+jwt:
+  secret: edu-recsys-jwt-secret-key-please-change-in-production-2026
+  expiration-hours: 24
+
+logging:
+  level:
+    com.wxu.edurecsys: info

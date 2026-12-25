@@ -1,0 +1,15 @@
+# build / dependencies
+**/target/
+**/node_modules/
+**/dist/
+*.class
+*.log
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# generated data
+edu-recsys/scripts/output/*.csv

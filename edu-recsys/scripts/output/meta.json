@@ -1,0 +1,15 @@
+{
+  "source": "MOOCCubeX (THU-KEG) entities/course.json + course-field.json + user.json + concept-course.txt",
+  "resource_count": 543,
+  "concept_count": 37825,
+  "resource_concept_links": 115089,
+  "user_count": 8000,
+  "behavior_count": 76936,
+  "prerequisite_count": 411,
+  "rating_density": 0.017711,
+  "sparsity": 0.982289,
+  "sample_seed": 2026,
+  "min_enroll_per_user": 5,
+  "min_course_per_concept": 2,
+  "users_pool_size": 153219
+}
