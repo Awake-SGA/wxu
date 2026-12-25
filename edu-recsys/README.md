@@ -78,18 +78,43 @@ npm run dev
 
 ## 本地启动
 
-1. 启动 MySQL：双击 `D:\tools\start-mysql.bat`，库名 `edu_recsys`，root/root
-2. 初始化表结构：
+别人直接使用时，请导入 Release 里的完整数据，不要只建空表。
+
+1. 启动 MySQL 8。
+2. 从 https://github.com/Awake-SGA/wxu/releases 下载 `edu_recsys.sql`，然后导入：
 
 ```powershell
-mysql -u root -proot < D:\learning\project\wxu\edu-recsys\backend\src\main\resources\db\schema.sql
+mysql -u root -p --default-character-set=utf8mb4 -e "source D:/backup/edu_recsys.sql"
 ```
 
-3. 启动后端：
+这份 SQL 已包含 `edu_recsys` 库、表结构和业务数据。导入成功后不要再执行 `backend/src/main/resources/db/schema.sql`，因为该脚本会先删除已有表。
+
+3. 如本机 MySQL 账号不是 `root/root`，修改 `backend/src/main/resources/application.yml` 中的 `username` 和 `password`。
+4. 启动后端：
 
 ```powershell
-cd D:\learning\project\wxu\edu-recsys\backend
+cd backend
 mvn spring-boot:run
 ```
 
-4. 接口文档：http://localhost:8080/swagger-ui.html
+5. 启动前端：
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+6. 浏览器打开 http://127.0.0.1:5173 。接口文档：http://localhost:8080/swagger-ui.html
+
+默认账号：管理员 `admin / admin123`；导入学生 `U_xxx / 123456`。
+
+如果只想从空库开始，才执行：
+
+```powershell
+mysql -u root -p < backend/src/main/resources/db/schema.sql
+```
+
+空库启动后只有管理员账号，推荐页和资源库没有课程数据。
+
+数据来自 MOOCCubeX 公开数据集子集，仅供课程演示和学术研究使用。
